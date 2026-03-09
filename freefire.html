@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Buscador Free Fire</title>
+
+<style>
+body{
+font-family: Arial;
+background:#111;
+color:white;
+text-align:center;
+}
+
+input,button{
+padding:10px;
+margin:5px;
+font-size:16px;
+}
+
+.card{
+margin-top:20px;
+padding:20px;
+background:#222;
+border-radius:10px;
+display:inline-block;
+}
+
+img{
+width:120px;
+border-radius:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>🔎 Buscar jugador Free Fire</h2>
+
+<input id="uid" placeholder="Ingresa UID">
+<button onclick="buscar()">Buscar</button>
+
+<div id="resultado"></div>
+
+<script>
+
+async function buscar(){
+
+let uid=document.getElementById("uid").value;
+
+let url="https://wlx-demon-info.vercel.app/profile_info?uid="+uid+"&region=ind&key=FFwlx";
+
+let res=await fetch(url);
+let data=await res.json();
+
+let html=`
+<div class="card">
+<img src="${data.basicInfo.avatar}">
+<h3>${data.basicInfo.nickname}</h3>
+<p>UID: ${data.basicInfo.accountId}</p>
+<p>Nivel: ${data.basicInfo.level}</p>
+<p>Likes: ${data.basicInfo.liked}</p>
+</div>
+`;
+
+document.getElementById("resultado").innerHTML=html;
+
+}
+
+</script>
+
+</body>
+</html>
